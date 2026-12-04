@@ -437,8 +437,6 @@ dives:
     buddy: 205326
 ```
 
-<a-carousel :img="[{name:'deep-six'},{name:'the-dome'},{name:'koh-bon2'}]"></a-carousel>
-
 <a-carousel :img="[{name:'fishbook-1'},{name:'fishbook-2'},{name:'fishbook-3'},{name:'fishbook-4'},{name:'fishbook-5'},{name:'fishbook-6'},{name:'fishbook-7'},{name:'fishbook-8'},{name:'fishbook-9'},{name:'fishbook-10'},{name:'fishbook-11'},{name:'fishbook-12'},{name:'fishbook-13'},{name:'fishbook-14'},{name:'fishbook-15'},{name:'fishbook-16'},{name:'fishbook-17'},{name:'fishbook-18'},{name:'fishbook-19'},{name:'fishbook-20'},{name:'fishbook-21'}]"></a-carousel>
 
 ```<a-img>
