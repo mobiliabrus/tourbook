@@ -115,81 +115,80 @@ When we arrived at the diving school later, they arranged for a vehicle to take 
 
 
 ```<a-divelog>
-no: 5
-date: 2015-04-05
-location: Twins, Koh Tao
-objective: AOWPPB
-conditions: 30℃
-timein: 13:26
-timeout: 13:33
-depth: 9.5m
-comment: 4kg Weights
-buddy: 285136
-```
-
-```<a-divelog>
-no: 6
-date: 2015-04-05
-location: Twins, Koh Tao
-objective: AOW
-conditions: 30℃
-timein: 14:32
-timeout: 14:57
-depth: 13.4m
-comment: 4kg Weights
-buddy: 285136
-```
-
-```<a-divelog>
-no: 7
-date: 2015-04-05
-location: Twins, Koh Tao
-objective: AOW
-conditions: 30℃
-timein: 15:50
-timeout: 16:27
-depth: 11.6m
-comment: 4kg Weights
-buddy: 285136
-```
-
-```<a-divelog>
-no: 8
-date: 2015-04-05
-location: White Rock, Koh Tao
-objective: AOW
-conditions: 30℃
-timein: 19:06
-timeout: 19:46
-depth: 17.1m
-comment: Green Turtle, 4kg Weights
-buddy: 285136
-```
-
-```<a-divelog>
-no: 9
-date: 2015-04-06
-location: Chumphon Pinnacle
-objective: AOW
-conditions: 29℃
-timein: 8:33
-timeout: 9:06
-depth: 29.3m
-comment: 4kg Weights
-buddy: 285136
-```
-
-```<a-divelog>
-no: 10
-date: 2015-04-06
-location: HTMS Sattakut
-objective: AOW
-conditions: 31℃
-timein: 10:28
-timeout: 11:01
-depth: 27.8m
-comment: 4kg Weights
-buddy: 285136
+title: "Koh Tao AOW"
+dives:
+  -
+    no: 5
+    date: "2015-04-05"
+    location: "Twins, Koh Tao"
+    point: "99.81301,10.11741"
+    objective: AOWPPB
+    conditions: "30℃"
+    timein: "13:26"
+    timeout: "13:33"
+    depth: "9.5m"
+    comment: "4kg Weights"
+    buddy: 285136
+  -
+    no: 6
+    date: "2015-04-05"
+    location: "Twins, Koh Tao"
+    point: "99.81301,10.11741"
+    objective: AOW
+    conditions: "30℃"
+    timein: "14:32"
+    timeout: "14:57"
+    depth: "13.4m"
+    comment: "4kg Weights"
+    buddy: 285136
+  -
+    no: 7
+    date: "2015-04-05"
+    location: "Twins, Koh Tao"
+    point: "99.81301,10.11741"
+    objective: AOW
+    conditions: "30℃"
+    timein: "15:50"
+    timeout: "16:27"
+    depth: "11.6m"
+    comment: "4kg Weights"
+    buddy: 285136
+  -
+    no: 8
+    date: "2015-04-05"
+    location: "White Rock, Koh Tao"
+    point: "99.81525,10.10535"
+    objective: AOW
+    conditions: "30℃"
+    timein: "19:06"
+    timeout: "19:46"
+    depth: "17.1m"
+    comment: "Green Turtle, 4kg Weights"
+    buddy: 285136
+  -
+    no: 9
+    date: "2015-04-06"
+    location: "Chumphon Pinnacle"
+    point: "99.78779,10.16120"
+    objective: AOW
+    conditions: "29℃"
+    timein: "8:33"
+    timeout: "9:06"
+    depth: "29.3m"
+    comment: "4kg Weights"
+    buddy: 285136
+  -
+    no: 10
+    date: "2015-04-06"
+    location: "HTMS Sattakut"
+    point: "99.81537,10.10169"
+    objective: AOW
+    conditions: "31℃"
+    timein: "10:28"
+    timeout: "11:01"
+    depth: "27.8m"
+    comment: "4kg Weights"
+    buddy: 285136
 ```
 
 However, things changed quickly. She made new friends during her course, and we hardly saw or spoke to each other anymore.
@@ -200,7 +199,6 @@ Once, when I returned to my room, I heard the sounds of a couple being intimate 
 
 ```<a-map>
 points: 99.825093,10.085696,Crystal Dive Resort
-divesites: 99.81525,10.10535,White Rock|99.81301,10.11741,Twins Rocks|99.78779,10.16120,Chumphon Pinnacle|99.81537,10.10169,HTMS Sattakut
 ```
 
 One evening, after I finished my AOW course, I was at a bar chatting with my diving instructor. He was strict in class but friendly in private. He told me about his adorable kitten that once climbed onto his shoulder to play. He also shared a piece of advice with me: “If you wear this massive dive computer, it won't help you attract any girls.”
@@ -267,188 +265,176 @@ points: 98.294148,7.844075,Woraburi Phuket Resort & Spa|98.251020,8.644964,Khao 
 route: {"legs":[{"steps":[],"weight":6260.8,"summary":"","duration":6260.8,"distance":111011.6}],"weight_name":"routability","geometry":{"coordinates":[[98.294161,7.844078],[98.292343,7.860312],[98.283748,7.862445],[98.29408,7.881193],[98.291118,7.887363],[98.297498,7.906532],[98.274912,7.927293],[98.278233,7.94506],[98.286961,7.951762],[98.285224,7.963938],[98.277938,7.970744],[98.307003,7.989123],[98.318171,8.016123],[98.333128,8.027484],[98.343907,8.076205],[98.334428,8.103338],[98.341952,8.143709],[98.337005,8.155549],[98.305585,8.157749],[98.298109,8.173556],[98.299627,8.181815],[98.287904,8.189514],[98.299482,8.205705],[98.296722,8.236766],[98.305603,8.28736],[98.287451,8.324273],[98.291551,8.345843],[98.283864,8.375129],[98.259492,8.393202],[98.256837,8.440503],[98.263482,8.471344],[98.289579,8.522605],[98.270988,8.545381],[98.254697,8.599231],[98.236238,8.6219],[98.245975,8.629973],[98.251037,8.645049]],"type":"LineString"},"weight":6260.8,"duration":6260.8,"distance":111011.6}
 ```
 
-```<a-map>
-divesites: 97.645576,8.573707,Anita's Reef|97.635619,8.599783,Deep Six|97.616323,8.554926,West of Eden|97.633515,8.619628,Elephant Head Rock|97.636178,8.684123,Christmas Point|97.65184,8.68071,Three Trees|97.79508,8.82785,West Ridge|97.81172,9.05802,The Dome|98.020175,9.36186,Richelieu Rock|98.18138,8.74631,Boon Sung Wreck
-```
-
 ```<a-divelog>
-no: 11
-date: 2015-04-16
-location: Anita Reef
-objective: FD
-conditions: 30℃
-timein: 8:35
-timeout: 8:50
-depth: 11m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 12
-date: 2015-04-16
-location: Anita Reef
-objective: FD
-conditions: 30℃
-timein: 8:57
-timeout: 9:22
-depth: 15.5m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 13
-date: 2015-04-16
-location: West of Eden
-objective: FD
-conditions: 30℃
-timein: 12:06
-timeout: 12:48
-depth: 21.6m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 15
-date: 2015-04-16
-location: Nam Chai Bay
-objective: FD
-conditions: 31℃
-timein: 19:19
-timeout: 20:08
-depth: 16.5m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 16
-date: 2015-04-17
-location: Elephant Head Rock
-objective: FD
-conditions: 28℃
-timein: 7:04
-timeout: 7:55
-depth: 26.2m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 17
-date: 2015-04-17
-location: Three Trees
-objective: FD
-conditions: 30℃
-timein: 10:41
-timeout: 11:36
-depth: 26.5m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 18
-date: 2015-04-17
-location: West Ridge
-objective: FD
-conditions: 32℃
-timein: 14:05
-timeout: 14:59
-depth: 23.7m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 19
-date: 2015-04-17
-location: The Dome
-objective: FD
-conditions: 29℃
-timein: 17:43
-timeout: 18:28
-depth: 21.6m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 20
-date: 2015-04-18
-location: Richelieu Rock
-objective: FD
-conditions: 29℃
-timein: 7:07
-timeout: 7:57
-depth: 30.2m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 21
-date: 2015-04-18
-location: Richelieu Rock
-objective: FD
-conditions: 29℃
-timein: 10:27
-timeout: 11:18
-depth: 26.7m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 22
-date: 2015-04-18
-location: Richelieu Rock
-objective: FD
-conditions: 30℃
-timein: 13:31
-timeout: 14:23
-depth: 16.2m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 23
-date: 2015-04-18
-location: The Dome
-objective: FD
-conditions: 30℃
-timein: 17:33
-timeout: 18:19
-depth: 20.7m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 24
-date: 2015-04-19
-location: West Ridge
-objective: FD
-conditions: 31℃
-timein: 6:58
-timeout: 7:41
-depth: 21.5m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 25
-date: 2015-04-19
-location: Boonsung Wreck
-objective: FD
-conditions: 31℃
-timein: 10:55
-timeout: 11:49
-depth: 19.8m
-buddy: 205326
-```
-
-```<a-divelog>
-no: 26
-date: 2015-04-19
-location: Premchai Wreck
-objective: FD
-conditions: 31℃
-timein: 14:15
-timeout: 15:04
-depth: 20.7m
-buddy: 205326
+title: "Similan Liveaboard"
+dives:
+  -
+    no: 11
+    date: "2015-04-16"
+    location: "Anita Reef"
+    point: "97.645576,8.573707"
+    objective: FD
+    conditions: "30℃"
+    timein: "8:35"
+    timeout: "8:50"
+    depth: "11m"
+    buddy: 205326
+  -
+    no: 12
+    date: "2015-04-16"
+    location: "Anita Reef"
+    point: "97.645576,8.573707"
+    objective: FD
+    conditions: "30℃"
+    timein: "8:57"
+    timeout: "9:22"
+    depth: "15.5m"
+    buddy: 205326
+  -
+    no: 13
+    date: "2015-04-16"
+    location: "West of Eden"
+    point: "97.616323,8.554926"
+    objective: FD
+    conditions: "30℃"
+    timein: "12:06"
+    timeout: "12:48"
+    depth: "21.6m"
+    buddy: 205326
+  -
+    no: 15
+    date: "2015-04-16"
+    location: "Nam Chai Bay"
+    point: "97.66,8.65"
+    objective: FD
+    conditions: "31℃"
+    timein: "19:19"
+    timeout: "20:08"
+    depth: "16.5m"
+    buddy: 205326
+  -
+    no: 16
+    date: "2015-04-17"
+    location: "Elephant Head Rock"
+    point: "97.633515,8.619628"
+    objective: FD
+    conditions: "28℃"
+    timein: "7:04"
+    timeout: "7:55"
+    depth: "26.2m"
+    buddy: 205326
+  -
+    no: 17
+    date: "2015-04-17"
+    location: "Three Trees"
+    point: "97.65184,8.68071"
+    objective: FD
+    conditions: "30℃"
+    timein: "10:41"
+    timeout: "11:36"
+    depth: "26.5m"
+    buddy: 205326
+  -
+    no: 18
+    date: "2015-04-17"
+    location: "West Ridge"
+    point: "97.79508,8.82785"
+    objective: FD
+    conditions: "32℃"
+    timein: "14:05"
+    timeout: "14:59"
+    depth: "23.7m"
+    buddy: 205326
+  -
+    no: 19
+    date: "2015-04-17"
+    location: "The Dome"
+    point: "97.81172,9.05802"
+    siteMap: "the-dome"
+    objective: FD
+    conditions: "29℃"
+    timein: "17:43"
+    timeout: "18:28"
+    depth: "21.6m"
+    buddy: 205326
+  -
+    no: 20
+    date: "2015-04-18"
+    location: "Richelieu Rock"
+    point: "98.020175,9.36186"
+    objective: FD
+    conditions: "29℃"
+    timein: "7:07"
+    timeout: "7:57"
+    depth: "30.2m"
+    buddy: 205326
+  -
+    no: 21
+    date: "2015-04-18"
+    location: "Richelieu Rock"
+    point: "98.020175,9.36186"
+    objective: FD
+    conditions: "29℃"
+    timein: "10:27"
+    timeout: "11:18"
+    depth: "26.7m"
+    buddy: 205326
+  -
+    no: 22
+    date: "2015-04-18"
+    location: "Richelieu Rock"
+    point: "98.020175,9.36186"
+    objective: FD
+    conditions: "30℃"
+    timein: "13:31"
+    timeout: "14:23"
+    depth: "16.2m"
+    buddy: 205326
+  -
+    no: 23
+    date: "2015-04-18"
+    location: "The Dome"
+    point: "97.81172,9.05802"
+    siteMap: "the-dome"
+    objective: FD
+    conditions: "30℃"
+    timein: "17:33"
+    timeout: "18:19"
+    depth: "20.7m"
+    buddy: 205326
+  -
+    no: 24
+    date: "2015-04-19"
+    location: "West Ridge"
+    point: "97.79508,8.82785"
+    objective: FD
+    conditions: "31℃"
+    timein: "6:58"
+    timeout: "7:41"
+    depth: "21.5m"
+    buddy: 205326
+  -
+    no: 25
+    date: "2015-04-19"
+    location: "Boonsung Wreck"
+    point: "98.18138,8.74631"
+    objective: FD
+    conditions: "31℃"
+    timein: "10:55"
+    timeout: "11:49"
+    depth: "19.8m"
+    buddy: 205326
+  -
+    no: 26
+    date: "2015-04-19"
+    location: "Premchai Wreck"
+    point: "98.17,8.75"
+    objective: FD
+    conditions: "31℃"
+    timein: "14:15"
+    timeout: "15:04"
+    depth: "20.7m"
+    buddy: 205326
 ```
 
 <a-carousel :img="[{name:'deep-six'},{name:'the-dome'},{name:'koh-bon2'}]"></a-carousel>

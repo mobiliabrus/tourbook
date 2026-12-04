@@ -193,59 +193,62 @@ Scheduled boat transfer from Semporna to Rig at 1230hrs
 <a-hotel name="Seaventures Dive Rig" date="2017-04-06" nights="3" points="118.63344342417173,4.253798859528792"></a-hotel>
 
 ```<a-divelog>
-no: 36
-date: 2017-04-06
-location: Mabul
-objective: Check Dive
-conditions: 28℃
-timein: 13:59
-time: 45min
-depth: 22
-comment: Avg 14.3, 5kg Weight
-```
-
-```<a-divelog>
-no: 37
-date: 2017-04-06
-location: Seaventures Reef
-objective: FD
-conditions: 28℃
-timein: 16:00
-time: 26in
-depth: 17.1
-```
-
-```<a-divelog>
-no: 38
-date: 2017-04-07
-objective: FD
-conditions: 31℃
-timein: 8:24
-time: 43min
-depth: 21
-comment: Avg 13.7m
-```
-
-```<a-divelog>
-no: 39
-date: 2017-04-07
-objective: FD
-conditions: 28℃
-timein: 10:35
-time: 47min
-depth: 18.9
-comment: Avg 13.1m
-```
-
-```<a-divelog>
-no: 40
-date: 2017-04-07
-objective: FD
-conditions: 29℃
-timein: 14:08
-time: 50min
-depth: 18
-comment: Avg 12.2m
+title: "Mabul & Seaventures"
+dives:
+  -
+    no: 36
+    date: "2017-04-06"
+    location: "Mabul"
+    point: "118.6,4.24"
+    objective: "Check Dive"
+    conditions: "28℃"
+    timein: "13:59"
+    time: "45min"
+    depth: "22"
+    comment: "Avg 14.3, 5kg Weight"
+  -
+    no: 37
+    date: "2017-04-06"
+    location: "Seaventures Reef"
+    point: "118.6334,4.2538"
+    objective: FD
+    conditions: "28℃"
+    timein: "16:00"
+    time: "26min"
+    depth: "17.1"
+  -
+    no: 38
+    date: "2017-04-07"
+    location: "Paradise 2"
+    point: "118.6308,4.2504"
+    objective: FD
+    conditions: "31℃"
+    timein: "8:24"
+    time: "43min"
+    depth: "21"
+    comment: "Avg 13.7m"
+  -
+    no: 39
+    date: "2017-04-07"
+    location: "Paradise 2"
+    point: "118.6308,4.2504"
+    objective: FD
+    conditions: "28℃"
+    timein: "10:35"
+    time: "47min"
+    depth: "18.9"
+    comment: "Avg 13.1m"
+  -
+    no: 40
+    date: "2017-04-07"
+    location: "Paradise 2"
+    point: "118.6308,4.2504"
+    objective: FD
+    conditions: "29℃"
+    timein: "14:08"
+    time: "50min"
+    depth: "18"
+    comment: "Avg 12.2m"
 ```
 
 Paradise but not Sipadan, located just offshore of Mabul Island. Minutes away from the Rig, the dive site is made up of an artificial house reef where old dive boats were sunk, man-made structures such as pyramids and crates are now home to an abundance of marine life. The artificial reef is a collaboration work of resorts within and nearby Mabul.
@@ -254,7 +257,6 @@ It is named "Paradise 2".
 
 ```<a-map>
 points: 118.63344342417173,4.253798859528792,Seaventures Dive Rig|118.68229942787646,4.233858799351027,Kapalai|118.627429,4.11749,Sipadan
-divesites: 118.630882,4.250431,Paradise 2
 ```
 
 <a-lazycontent><iframe src="https://player.xinpianchang.com/?aid=10216905&amp;mid=9POpZQXqRxV7Er5a" allowfullscreen="" allow="fullscreen" frameborder="0" style="border: none;"></iframe></a-lazycontent>
@@ -308,43 +310,44 @@ name: sh2
 
 ```<a-map>
 points: 118.627429,4.11749,Sipadan
-divesites: 118.632327,4.12329,Barracuda Point
 ```
 
 ```<a-divelog>
-no: 41
-date: 2017-04-08
-objective: FD
-location: Sipadan
-conditions: 28℃
-timein: 6:56
-time: 49min
-depth: 31.4
-comment: Avg 11.6m
-```
-
-```<a-divelog>
-no: 42
-date: 2017-04-08
-objective: FD
-location: Sipadan
-conditions: 28℃
-timein: 8:56
-time: 49min
-depth: 26.2
-comment: Avg 14.3m
-```
-
-```<a-divelog>
-no: 43
-date: 2017-04-08
-objective: FD
-location: Barracuda Point, Sipadan
-conditions: 29℃
-timein: 10:55
-time: 50min
-depth: 30.8
-comment: Avg 14m
+title: "Sipadan"
+dives:
+  -
+    no: 41
+    date: "2017-04-08"
+    location: "Sipadan"
+    point: "118.6274,4.1175"
+    objective: FD
+    conditions: "28℃"
+    timein: "6:56"
+    time: "49min"
+    depth: "31.4"
+    comment: "Avg 11.6m"
+  -
+    no: 42
+    date: "2017-04-08"
+    location: "Sipadan"
+    point: "118.6274,4.1175"
+    objective: FD
+    conditions: "28℃"
+    timein: "8:56"
+    time: "49min"
+    depth: "26.2"
+    comment: "Avg 14.3m"
+  -
+    no: 43
+    date: "2017-04-08"
+    location: "Barracuda Point, Sipadan"
+    point: "118.6323,4.1233"
+    objective: FD
+    conditions: "29℃"
+    timein: "10:55"
+    time: "50min"
+    depth: "30.8"
+    comment: "Avg 14m"
 ```
 
 ## Kapalai

@@ -49,4 +49,8 @@ export const propsType = {
     type: Array<number>,
     default: [48, 88, 24, 88],
   },
+  center: {
+    type: String,
+    default: null,
+  },
 };

@@ -26,10 +26,7 @@ export const createPoints = (vectorSource: any, pointsData: any[], iconConfig?: 
           scale: iconConfig.size ? undefined : 1,
         }),
         text: new Text({
-          text: new Feature({
-            geometry: new Point(fromLonLat([lng, lat])),
-            label: label || '-',
-          }).get('label'),
+          text: label || '-',
           ...textBaseStyle,
           offsetY: 22,
         }),

@@ -460,63 +460,63 @@ dir: privacy
 
 ```<a-map>
 points: 99.825093,10.085696,Crystal Dive Resort
-divesites: 99.81422,10.11937,Japanese Gardens|99.81525,10.10535,White Rock|99.8256,10.057116,Taa Toh Rock
 ```
 
 ```<a-divelog>
-no: 1
-date: 2014-11-11
-location: Japanese Gardens, Koh Tao
-objective: OWTD 1
-conditions: 30℃ 8 m viz
-timein: 13:09
-timeout: 13:53
-depth: 12m
-time: 44min
-comment: Neon Damselfish, Cleaner Wrasse
-buddy: 280960
-```
-
-```<a-divelog>
-no: 2
-date: 2014-11-11
-location: Japanese Gardens, Koh Tao
-objective: OWTD 2
-conditions: 30℃ 8 m viz
-timein: 15:17
-timeout: 16:01
-depth: 12m
-time: 44min
-comment: All Skill Complete
-buddy: 280960
-```
-
-```<a-divelog>
-no: 3
-date: 2014-11-12
-location: White Rock, Koh Tao
-objective: OWTD 3
-conditions: 30℃ 8-10 m viz
-timein: 08:13
-timeout: 09:51
-depth: 17m
-time: 38min
-comment: All Skill Complete
-buddy: 280960
-```
-
-```<a-divelog>
-no: 4
-date: 2014-11-12
-location: Tao Tong, Koh Tao
-objective: OWTD 4
-conditions: 30℃ 10 m viz
-timein: 10:07
-timeout: 10:48
-depth: 10m
-time: 39min
-comment: All Skill Complete
-buddy: 280960
+title: "Koh Tao OW"
+dives:
+  -
+    no: 1
+    date: "2014-11-11"
+    location: "Japanese Gardens, Koh Tao"
+    point: "99.81422,10.11937"
+    objective: OWTD 1
+    conditions: "30℃ 8 m viz"
+    timein: "13:09"
+    timeout: "13:53"
+    depth: "12m"
+    time: "44min"
+    comment: "Neon Damselfish, Cleaner Wrasse"
+    buddy: 280960
+  -
+    no: 2
+    date: "2014-11-11"
+    location: "Japanese Gardens, Koh Tao"
+    point: "99.81422,10.11937"
+    objective: OWTD 2
+    conditions: "30℃ 8 m viz"
+    timein: "15:17"
+    timeout: "16:01"
+    depth: "12m"
+    time: "44min"
+    comment: "All Skill Complete"
+    buddy: 280960
+  -
+    no: 3
+    date: "2014-11-12"
+    location: "White Rock, Koh Tao"
+    point: "99.81525,10.10535"
+    objective: OWTD 3
+    conditions: "30℃ 8-10 m viz"
+    timein: "08:13"
+    timeout: "09:51"
+    depth: "17m"
+    time: "38min"
+    comment: "All Skill Complete"
+    buddy: 280960
+  -
+    no: 4
+    date: "2014-11-12"
+    location: "Tao Tong, Koh Tao"
+    point: "99.8256,10.057116"
+    objective: OWTD 4
+    conditions: "30℃ 10 m viz"
+    timein: "10:07"
+    timeout: "10:48"
+    depth: "10m"
+    time: "39min"
+    comment: "All Skill Complete"
+    buddy: 280960
 ```
 
 ```<a-img>

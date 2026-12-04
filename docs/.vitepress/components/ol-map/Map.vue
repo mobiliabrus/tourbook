@@ -14,6 +14,7 @@ import diveSiteIcon from './statics/divesite';
 import olms from 'ol-mapbox-style';
 import Map from 'ol/Map';
 import type LayerGroup from 'ol/layer/Group';
+import { fromLonLat } from 'ol/proj';
 
 const mapRef = ref<HTMLElement | undefined>(undefined);
 const mapInstance = ref<Map | LayerGroup | null>(null);
@@ -79,6 +80,15 @@ const initMap = () => {
     if (routeJSON || flightsData || pointsData.length > 0 || diveSitesData.length > 0) {
       fitView();
     }
+
+    // Apply center after map is ready (watch may have fired before init resolved)
+    if (props.center) {
+      const [lng, lat] = props.center.split(',').map(Number);
+      if (Number.isFinite(lng) && Number.isFinite(lat)) {
+        view.setCenter(fromLonLat([lng, lat]));
+        view.setZoom(props.zoom || 11);
+      }
+    }
     }
   });
 };
@@ -91,6 +101,18 @@ const handleFullscreenClick = () => {
 
 watch(isFullscreen, () => {
   setTimeout(fitView, 0);
+});
+
+watch(() => props.center, (val: string | null) => {
+  if (!val || !mapInstance.value || !(mapInstance.value instanceof Map)) return;
+  const [lng, lat] = val.split(',').map(Number);
+  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+  const view = mapInstance.value.getView();
+  view.animate({
+    center: fromLonLat([lng, lat]),
+    zoom: props.zoom || 11,
+    duration: 300,
+  });
 });
 
 onMounted(() => {
@@ -154,7 +176,6 @@ onBeforeUnmount(() => {
   right: 15px;
   width: 25px;
   height: 25px;
-  background: rgba(0, 0, 0, 0.25);
   z-index: 9007199254740991;
 }
 </style>
