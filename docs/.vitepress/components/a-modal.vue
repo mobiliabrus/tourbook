@@ -10,7 +10,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['popover'])
+const emit = defineEmits(['popover', 'close'])
 
 const visible = ref(false)
 const zoomerRef = ref<InstanceType<typeof Zoomer> | null>(null)
@@ -28,6 +28,7 @@ const close = () => {
   visible.value = false
   document.body.style.overflowY = 'auto'
   reset()
+  emit('close')
 }
 
 const zoomIn = (s: number) => {

@@ -19,7 +19,7 @@ export interface UseZoomerOptions {
 export function useZoomer(options: UseZoomerOptions = {}) {
   const {
     minScale = 1,
-    maxScale = 5,
+    maxScale = Infinity,
     resetTrigger = 1e5,
     aspectRatio = 1,
     backgroundColor = 'transparent',

@@ -4,7 +4,7 @@ import './vue-zoomer.css'
 
 const props = withDefaults(defineProps<UseZoomerOptions>(), {
   minScale: 1,
-  maxScale: 5,
+  maxScale: Infinity,
   resetTrigger: 1e5,
   aspectRatio: 1,
   backgroundColor: 'transparent',

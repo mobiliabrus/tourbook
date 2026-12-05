@@ -1,20 +1,14 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import crypto from './crypto.js'
 import { base64ToFile, getSecret } from './util.js'
-
-interface ImgItem {
-  name: string
-  dir?: string
-}
+import { registerImage, getVisibleImages } from './imageRegistry.js'
 
 interface Props {
   name: string
   dir?: string
   hide?: boolean
   alt?: string
-  siblings?: ImgItem[]
-  index?: number
 }
 
 const props = defineProps<Props>()
@@ -33,6 +27,7 @@ const baseUrl = (localSuffix = 'docs/assets/') => {
 }
 
 const img = ref<HTMLImageElement | undefined>(undefined)
+const popoverImg = ref<HTMLImageElement | null>(null)
 const src = ref<string | undefined>(undefined)
 const srcMin = ref<string | undefined>(undefined)
 const scale = ref<number | undefined>(undefined)
@@ -40,16 +35,54 @@ const loading = ref(false)
 const exifInfo = ref<any>(null)
 const visible = computed(() => !props.dir?.includes('privacy') || !!secretKey.value)
 
+// --- Global image registry ---
+const lazyRef = ref<{ $el: Element } | null>(null)
+let unregister: (() => void) | null = null
+let pendingEl: Element | null = null
+const myId = ref(-1)
+
+const isSlickClone = (el: Element | null) => !!el?.closest('.slick-cloned')
+
+onMounted(() => {
+  pendingEl = lazyRef.value?.$el ?? null
+  if (isSlickClone(pendingEl)) return
+  const entry = registerImage({ name: props.name, dir: props.dir, el: pendingEl })
+  myId.value = entry.id
+  unregister = entry.unregister
+})
+
+const handlePopoverOpen = () => {
+  navList.value = getVisibleImages(secretKey.value)
+  if (myId.value === -1 && pendingEl) {
+    // Clicked a slick clone — map to the real slide via name+dir
+    const key = `${props.dir}|${props.name}`
+    const idx = navList.value.findIndex(i => `${i.dir}|${i.name}` === key)
+    modalNavIndex.value = idx >= 0 ? idx : 0
+  } else {
+    const idx = navList.value.findIndex(i => i.id === myId.value)
+    modalNavIndex.value = idx >= 0 ? idx : 0
+  }
+  modalSrc.value = src.value
+  modalSrcMin.value = srcMin.value
+  nextTick(() => {
+    scaleIn()
+  })
+}
+
+onBeforeUnmount(() => {
+  unregister?.()
+})
+
 // --- Modal navigation state ---
 const modalSrc = ref<string | undefined>(undefined)
 const modalSrcMin = ref<string | undefined>(undefined)
 const modalLoading = ref(false)
-const modalIndex = ref(props.index ?? 0)
-const inGroup = computed(() => props.siblings && props.siblings.length > 1)
-const hasPrev = computed(() => inGroup.value && modalIndex.value > 0)
-const hasNext = computed(() => inGroup.value && modalIndex.value < props.siblings!.length - 1)
+const modalNavIndex = ref(0)
+const navList = ref<{ id: number; name: string; dir?: string }[]>([])
 
-const groupVisible = (item: ImgItem) => !item.dir?.includes('privacy') || !!secretKey.value
+const inGroup = computed(() => navList.value.length > 1)
+const hasPrev = computed(() => inGroup.value && modalNavIndex.value > 0)
+const hasNext = computed(() => inGroup.value && modalNavIndex.value < navList.value.length - 1)
 
 const onLoad = () => {
   load('min', 'srcMin')
@@ -93,15 +126,26 @@ const onImageLoad = async (e: Event) => {
   }
 }
 
-const handlePopoverOpen = () => {
-  if (inGroup.value) {
-    modalIndex.value = props.index ?? 0
-    modalSrc.value = src.value
-    modalSrcMin.value = srcMin.value
-  }
+// Mirror the a-img-righaction left-button (scaleIn) behavior after each navigation.
+// Reset scale to 0 first so a-modal's watch re-fires when the same value repeats.
+const onModalImgLoad = (e: Event) => {
+  popoverImg.value = e.target as HTMLImageElement
+  scale.value = 0
   nextTick(() => {
     scaleIn()
   })
+}
+
+const handleModalClose = () => {
+  const current = navList.value[modalNavIndex.value]
+  if (current?.el) {
+    current.el.scrollIntoView({ block: 'center', behavior: 'auto' })
+  }
+  navList.value = []
+  modalNavIndex.value = 0
+  modalSrc.value = undefined
+  modalSrcMin.value = undefined
+  popoverImg.value = null
 }
 
 // Watch for visibility changes to ensure scaling happens even if image was already loaded
@@ -118,8 +162,16 @@ const onImageError = (e: Event) => {
 }
 
 const scaleIn = () => {
-  if (img.value) {
-    scale.value = window.innerHeight / img.value.offsetHeight
+  const el = popoverImg.value ?? img.value
+  if (el) {
+    const nw = el.naturalWidth
+    const nh = el.naturalHeight
+    if (nw && nh) {
+      const popoverH = Math.min(nh, window.innerWidth * nh / nw)
+      scale.value = window.innerHeight / popoverH
+    } else {
+      scale.value = window.innerHeight / el.offsetHeight
+    }
   }
 }
 
@@ -207,7 +259,7 @@ const load = async (suffix = '', t: 'src' | 'srcMin' = 'src') => {
 }
 
 // --- Modal navigation: load a sibling item ---
-const loadItemForModal = async (item: ImgItem) => {
+const loadItemForModal = async (item: { name: string; dir?: string }) => {
   modalLoading.value = true
   modalSrc.value = undefined
   modalSrcMin.value = undefined
@@ -267,23 +319,23 @@ const loadItemForModal = async (item: ImgItem) => {
 
 const navigatePrev = () => {
   if (!hasPrev.value) return
-  modalIndex.value--
-  const item = props.siblings![modalIndex.value]
-  if (groupVisible(item)) loadItemForModal(item)
+  modalNavIndex.value--
+  const item = navList.value[modalNavIndex.value]
+  loadItemForModal(item)
 }
 
 const navigateNext = () => {
   if (!hasNext.value) return
-  modalIndex.value++
-  const item = props.siblings![modalIndex.value]
-  if (groupVisible(item)) loadItemForModal(item)
+  modalNavIndex.value++
+  const item = navList.value[modalNavIndex.value]
+  loadItemForModal(item)
 }
 </script>
 
 <template>
-  <a-lazyload @load="onLoad" aria-hidden="true">
+  <a-lazyload ref="lazyRef" @load="onLoad" aria-hidden="true">
     <a-placeholder v-if="visible && (!src && !srcMin)"></a-placeholder>
-    <a-modal v-if="!loading || (src || srcMin)" :scale="scale" @popover="handlePopoverOpen">
+    <a-modal v-if="!loading || (src || srcMin)" :scale="scale" @popover="handlePopoverOpen" @close="handleModalClose">
       <template #action>
         <div v-if="inGroup" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <button type="button" style="padding:4px 5px;" v-if="hasPrev" @click="navigatePrev">
@@ -325,7 +377,7 @@ const navigateNext = () => {
         </div>
       </template>
       <template #popover>
-        <img v-if="inGroup" class="a-img-popover-item" :src="modalSrc || modalSrcMin" :alt="props.siblings![modalIndex]?.name" />
+        <img v-if="inGroup" class="a-img-popover-item" :src="modalSrc || modalSrcMin" :alt="navList[modalNavIndex]?.name" @load="onModalImgLoad" />
         <img v-else class="a-img-popover-item" :src="visible ? (src || srcMin) : undefined" :alt="name" />
       </template>
       <template #default>

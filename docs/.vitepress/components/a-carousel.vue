@@ -29,8 +29,8 @@ const content = computed(() => {
 
 <template>
   <Carousel autoplay v-if="visible">
-    <div v-for="(item, index) in content" :key="item.name">
-      <AImg :name="item.name" :dir="item.dir" :siblings="content" :index="index" />
+    <div v-for="item in content" :key="item.name">
+      <AImg :name="item.name" :dir="item.dir" />
     </div>
   </Carousel>
 </template>

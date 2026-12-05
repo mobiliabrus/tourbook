@@ -27,8 +27,8 @@ const visible = computed(() => {
 
 <template>
   <div v-if="visible" class="gallery" aria-hidden="true">
-    <div v-for="(i, index) in content" :key="i.name">
-      <AImg :name="i.name" :dir="i.dir" :siblings="content" :index="index" />
+    <div v-for="i in content" :key="i.name">
+      <AImg :name="i.name" :dir="i.dir" />
     </div>
   </div>
 </template>
