@@ -13,6 +13,7 @@ import { style } from './style';
 import diveSiteIcon from './statics/divesite';
 import olms from 'ol-mapbox-style';
 import Map from 'ol/Map';
+import View from 'ol/View';
 import type LayerGroup from 'ol/layer/Group';
 import { fromLonLat } from 'ol/proj';
 
@@ -34,63 +35,80 @@ const pointsData = parsePoints(props.points);
 const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY || 'K18uxgT9BWfvlkwGw6VG'
 
 let fitView = () => {}
-const initMap = () => {
-  if (!mapRef.value) return
-  olms(
-    mapRef.value,
-    `https://api.maptiler.com/maps/${theme}/style.json?key=${MAPTILER_KEY}`
-  ).then((map: Map | LayerGroup) => {
-    if (map instanceof Map) {
-      mapInstance.value = map;
+let flightSource: VectorSource | null = null
 
-      // Control
-      map.getControls().clear();
+const renderFlights = () => {
+  if (!flightSource || flightsData.length === 0) return
+  flightSource.clear()
+  createFlights(flightSource, flightsData, { activeIndex: props.activeFlight })
+}
 
-      // View
-      const view = map.getView();
+const setupLayers = (map: Map) => {
+  mapInstance.value = map;
+  map.getControls().clear();
 
-    // Vector
-    const vectorSource = new VectorSource();
-    createPoints(vectorSource, pointsData);
-    createPoints(vectorSource, diveSitesData, { url: diveSiteIcon });
-    createRoute(vectorSource, routeJSON);
-    createFlights(vectorSource, flightsData);
+  const view = map.getView();
 
-    // Layer
-    const vectorLayer = new VectorLayer({
-      source: vectorSource,
-      style,
-      zIndex: 10,
-    });
+  // General vector layer (points, routes, divesites)
+  const vectorSource = new VectorSource();
+  createPoints(vectorSource, pointsData);
+  createPoints(vectorSource, diveSitesData, { url: diveSiteIcon });
+  createRoute(vectorSource, routeJSON);
 
-    map.addLayer(vectorLayer);
-
-    fitView = () => {
-      const extent = vectorSource.getExtent();
-      if (extent && extent.length === 4) {
-        view.fit(extent, {
-          padding: mapPadding,
-          maxZoom: maxZoom || 18,
-          duration: 0,
-        });
-      }
-    };
-
-    // Fit view
-    if (routeJSON || flightsData || pointsData.length > 0 || diveSitesData.length > 0) {
-      fitView();
-    }
-
-    // Apply center after map is ready (watch may have fired before init resolved)
-    if (props.center) {
-      const [lng, lat] = props.center.split(',').map(Number);
-      if (Number.isFinite(lng) && Number.isFinite(lat)) {
-        view.setCenter(fromLonLat([lng, lat]));
-        view.setZoom(props.zoom || 11);
-      }
-    }
-    }
+  const vectorLayer = new VectorLayer({
+    source: vectorSource,
+    style,
+    zIndex: 10,
   });
+  map.addLayer(vectorLayer);
+
+  // Dedicated flight layer (re-renderable for highlighting)
+  if (flightsData.length > 0) {
+    flightSource = new VectorSource();
+    createFlights(flightSource, flightsData, { activeIndex: props.activeFlight });
+
+    const flightLayer = new VectorLayer({
+      source: flightSource,
+      zIndex: 11,
+    });
+    map.addLayer(flightLayer);
+  }
+
+  fitView = () => {
+    const extent = vectorSource.getExtent();
+    if (extent && extent.length === 4) {
+      view.fit(extent, {
+        padding: mapPadding,
+        maxZoom: maxZoom || 18,
+        duration: 0,
+      });
+    }
+  };
+
+  if (routeJSON || flightsData.length > 0 || pointsData.length > 0 || diveSitesData.length > 0) {
+    fitView();
+  }
+
+  if (props.center) {
+    const [lng, lat] = props.center.split(',').map(Number);
+    if (Number.isFinite(lng) && Number.isFinite(lat)) {
+      view.setCenter(fromLonLat([lng, lat]));
+      view.setZoom(props.zoom || 11);
+    }
+  }
+};
+
+const initMap = () => {
+  if (!mapRef.value) return;
+
+  const view = new View({ projection: 'EPSG:3857' });
+  const map = new Map({ target: mapRef.value, view });
+  setupLayers(map);
+
+  olms(
+    map,
+    `https://api.maptiler.com/maps/${theme}/style.json?key=${MAPTILER_KEY}`
+  ).catch(() => {});
 };
 
 const handleFullscreenClick = () => {
@@ -113,6 +131,10 @@ watch(() => props.center, (val: string | null) => {
     zoom: props.zoom || 11,
     duration: 300,
   });
+});
+
+watch(() => props.activeFlight, () => {
+  renderFlights();
 });
 
 onMounted(() => {

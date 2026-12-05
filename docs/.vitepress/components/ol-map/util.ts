@@ -18,7 +18,7 @@ export function parsePoints(points: unknown): any[] | [] {
 }
 
 export function parseFlights(flights: unknown): any[] | [] {
-  if (typeof flights === 'string') {
+  if (typeof flights === 'string' && flights.length > 0) {
     return flights.split('|').map((flight) => {
       const [from, to, times] = flight.split(/[~;]/);
       return [from.split(','), to.split(','), times];

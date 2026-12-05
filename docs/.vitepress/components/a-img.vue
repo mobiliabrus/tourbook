@@ -137,10 +137,6 @@ const onModalImgLoad = (e: Event) => {
 }
 
 const handleModalClose = () => {
-  const current = navList.value[modalNavIndex.value]
-  if (current?.el) {
-    current.el.scrollIntoView({ block: 'center', behavior: 'auto' })
-  }
   navList.value = []
   modalNavIndex.value = 0
   modalSrc.value = undefined
@@ -337,6 +333,7 @@ const navigatePrev = () => {
   modalNavIndex.value--
   const item = navList.value[modalNavIndex.value]
   loadItemForModal(item)
+  if (item?.el) item.el.scrollIntoView({ block: 'center', behavior: 'auto' })
 }
 
 const navigateNext = () => {
@@ -344,6 +341,7 @@ const navigateNext = () => {
   modalNavIndex.value++
   const item = navList.value[modalNavIndex.value]
   loadItemForModal(item)
+  if (item?.el) item.el.scrollIntoView({ block: 'center', behavior: 'auto' })
 }
 </script>
 

@@ -1,21 +1,18 @@
 import { fromLonLat, get as getProjection } from 'ol/proj';
 import LineString from 'ol/geom/LineString';
+import Feature from 'ol/Feature';
 import { Style, Stroke } from 'ol/style';
-import { Feature } from 'ol';
 
 const webMercatorProjection = getProjection('EPSG:3857')
 
-function createArcCoordinates(start, end, heightFactor = 100000, numPoints = 100) {
-  const [lon1, lat1] = start;
-  const [lon2, lat2] = end;
-
-  if (![lon1, lat1, lon2, lat2].every(Number.isFinite)) {
-    console.error('Invalid numeric coordinates:', { lon1, lat1, lon2, lat2 })
-    return []
-  }
-
-  const p1 = fromLonLat([lon1, lat1], webMercatorProjection)
-  const p2 = fromLonLat([lon2, lat2], webMercatorProjection)
+function createArcCoordinates(
+  start: [number, number],
+  end: [number, number],
+  heightFactor: number,
+  numPoints = 80
+): [number, number][] {
+  const p1 = fromLonLat(start, webMercatorProjection)
+  const p2 = fromLonLat(end, webMercatorProjection)
 
   const midX = (p1[0] + p2[0]) / 2
   const midY = (p1[1] + p2[1]) / 2
@@ -24,7 +21,7 @@ function createArcCoordinates(start, end, heightFactor = 100000, numPoints = 100
   const dy = p2[1] - p1[1]
   const len = Math.sqrt(dx * dx + dy * dy)
 
-  if (len === 0) return [p1]
+  if (len === 0) return [p1 as [number, number]]
 
   const nx = -dy / len
   const ny = dx / len
@@ -32,48 +29,124 @@ function createArcCoordinates(start, end, heightFactor = 100000, numPoints = 100
   const ctrlX = midX + nx * heightFactor
   const ctrlY = midY + ny * heightFactor
 
-  const coords = []
+  const coords: [number, number][] = []
   for (let i = 0; i <= numPoints; i++) {
     const t = i / numPoints
-
     const x =
       (1 - t) * (1 - t) * p1[0] +
       2 * (1 - t) * t * ctrlX +
       t * t * p2[0]
-
     const y =
       (1 - t) * (1 - t) * p1[1] +
       2 * (1 - t) * t * ctrlY +
       t * t * p2[1]
-
     coords.push([x, y])
   }
-
   return coords
 }
 
-export function createFlights(vectorSource, flights) {
-  flights.forEach((data) => {
-    const [start, end, times] = data;
-    const startCoord = [Number(start[0]), Number(start[1])];
-    const endCoord = [Number(end[0]), Number(end[1])];
+function computeOverlapOffsets(flights: any[][]): number[] {
+  const groups = new globalThis.Map<string, number[]>()
 
-    const arcCoords = createArcCoordinates(startCoord, endCoord, times * 50000);
+  flights.forEach((_, i) => {
+    const [start, end] = flights[i]
+    const key = `${start[0]},${start[1]}|${end[0]},${end[1]}`
+    const arr = groups.get(key) || []
+    arr.push(i)
+    groups.set(key, arr)
+  })
 
-    const lineString = new LineString(arcCoords);
-    const feature = new Feature({ geometry: lineString });
+  const offsets = new Array(flights.length).fill(1)
 
-    const opacity = Math.min(1.0, 0.3 + times * 0.1);
-
-    feature.setStyle(
-      new Style({
-        stroke: new Stroke({
-          color: `rgba(255, 165, 0, ${opacity})`,
-          width: 3,
-        }),
+  groups.forEach((indices) => {
+    if (indices.length === 1) {
+      offsets[indices[0]] = 1
+    } else {
+      indices.forEach((idx, pos) => {
+        offsets[idx] = 0.7 + pos * 0.5
       })
-    );
+    }
+  })
 
-    vectorSource.addFeature(feature);
-  });
+  return offsets
+}
+
+function createChevronCoords(
+  center: [number, number],
+  angle: number,
+  size: number
+): [number, number][] {
+  // Chevron ">" pointing along angle direction
+  const halfSpread = Math.PI * 0.82
+  const p1: [number, number] = [
+    center[0] + size * Math.cos(angle - halfSpread),
+    center[1] + size * Math.sin(angle - halfSpread),
+  ]
+  const p2: [number, number] = [
+    center[0] + size * Math.cos(angle + halfSpread),
+    center[1] + size * Math.sin(angle + halfSpread),
+  ]
+  return [p1, center, p2]
+}
+
+export interface FlightLayerOptions {
+  activeIndex?: number
+}
+
+export function createFlights(
+  vectorSource: any,
+  flights: any[][],
+  options: FlightLayerOptions = {}
+) {
+  const { activeIndex = -1 } = options
+  const offsets = computeOverlapOffsets(flights)
+
+  flights.forEach((data, i) => {
+    const [start, end, times] = data
+    const startCoord = [Number(start[0]), Number(start[1])] as [number, number]
+    const endCoord = [Number(end[0]), Number(end[1])] as [number, number]
+
+    if (!startCoord.every(Number.isFinite) || !endCoord.every(Number.isFinite)) return
+
+    const p1 = fromLonLat(startCoord, webMercatorProjection)
+    const p2 = fromLonLat(endCoord, webMercatorProjection)
+    const dist = Math.sqrt((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2)
+
+    const heightFactor = dist * 0.3 * offsets[i]
+    const arcCoords = createArcCoordinates(startCoord, endCoord, heightFactor)
+    const isActive = i === activeIndex
+
+    const lineColor = isActive ? '#FF6D00' : 'rgba(120, 120, 120, 0.4)'
+    const lineWidth = isActive ? 3 : 1.5
+
+    // Arc line
+    const lineFeature = new Feature({ geometry: new LineString(arcCoords) })
+    lineFeature.setStyle(
+      new Style({ stroke: new Stroke({ color: lineColor, width: lineWidth }) })
+    )
+    vectorSource.addFeature(lineFeature)
+
+    // Chevron arrow at midpoint
+    if (arcCoords.length >= 5) {
+      const mid = Math.floor(arcCoords.length / 2)
+      const before = arcCoords[mid - 2]
+      const after = arcCoords[mid + 2]
+      const angle = Math.atan2(after[1] - before[1], after[0] - before[0])
+
+      const chevronSize = 25000
+      const chevronCoords = createChevronCoords(arcCoords[mid], angle, chevronSize)
+      const chevronFeature = new Feature({ geometry: new LineString(chevronCoords) })
+      chevronFeature.setStyle(
+        new Style({
+          stroke: new Stroke({
+            color: isActive ? '#FF6D00' : 'rgba(120, 120, 120, 0.5)',
+            width: isActive ? 3 : 1.5,
+            lineCap: 'round',
+            lineJoin: 'round',
+          }),
+        })
+      )
+      vectorSource.addFeature(chevronFeature)
+    }
+  })
 }

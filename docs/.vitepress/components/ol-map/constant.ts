@@ -53,4 +53,8 @@ export const propsType = {
     type: String,
     default: null,
   },
+  activeFlight: {
+    type: Number,
+    default: -1,
+  },
 };
