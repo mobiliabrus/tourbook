@@ -1,14 +1,7 @@
 <script setup lang="ts">
-import { ref, watch, nextTick } from 'vue'
+import { ref, nextTick } from 'vue'
 import Close from './a-close.vue'
 import Zoomer from './a-zoomer/index.vue'
-
-const props = defineProps({
-  scale: {
-    type: Number,
-    default: 1,
-  },
-})
 
 const emit = defineEmits(['popover', 'close'])
 
@@ -18,43 +11,35 @@ const zoomerRef = ref<InstanceType<typeof Zoomer> | null>(null)
 const pop = () => {
   visible.value = true
   emit('popover')
-  nextTick(() => {
-    zoomIn(props.scale)
-  })
   document.body.style.overflowY = 'hidden'
 }
 
 const close = () => {
   visible.value = false
   document.body.style.overflowY = 'auto'
-  reset()
+  zoomerRef.value?.hardReset()
   emit('close')
 }
 
-const zoomIn = (s: number) => {
+const easeScale = (s: number) => {
   if (zoomerRef.value) {
-    zoomerRef.value.zoomIn(s)
+    zoomerRef.value.easeScale(s)
   }
 }
 
-const reset = () => {
+const fitScale = (s: number) => {
   if (zoomerRef.value) {
-    zoomerRef.value.reset()
+    zoomerRef.value.fitScale(s)
   }
 }
 
-watch(
-  () => props.scale,
-  () => {
-    nextTick(() => {
-      if (props.scale) {
-        zoomIn(props.scale)
-      } else {
-        reset()
-      }
-    })
+const hardReset = () => {
+  if (zoomerRef.value) {
+    zoomerRef.value.hardReset()
   }
-)
+}
+
+defineExpose({ easeScale, fitScale, hardReset })
 </script>
 
 <template>

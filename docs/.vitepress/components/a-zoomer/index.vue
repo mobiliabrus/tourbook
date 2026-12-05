@@ -26,6 +26,9 @@ const {
   backgroundColor,
   scale,
   reset,
+  hardReset,
+  fitScale,
+  easeScale,
   zoomIn,
   zoomOut,
   onMouseWheel,
@@ -42,6 +45,9 @@ defineExpose({
   zoomIn,
   zoomOut,
   reset,
+  hardReset,
+  fitScale,
+  easeScale,
   scale,
 })
 </script>

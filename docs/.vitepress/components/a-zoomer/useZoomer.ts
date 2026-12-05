@@ -88,6 +88,33 @@ export function useZoomer(options: UseZoomerOptions = {}) {
     translateY.value = 0
   }
 
+  const hardReset = () => {
+    scale.value = 1
+    animScale.value = 1
+    translateX.value = 0
+    animTranslateX.value = 0
+    translateY.value = 0
+    animTranslateY.value = 0
+    panLocked.value = true
+  }
+
+  const fitScale = (s: number) => {
+    scale.value = s
+    animScale.value = s
+    translateX.value = 0
+    animTranslateX.value = 0
+    translateY.value = 0
+    animTranslateY.value = 0
+    panLocked.value = false
+  }
+
+  const easeScale = (s: number) => {
+    scale.value = s
+    translateX.value = 0
+    translateY.value = 0
+    panLocked.value = false
+  }
+
   const zoomIn = (s = 2) => {
     tryToScale(s)
     onInteractionEnd()
@@ -356,6 +383,9 @@ export function useZoomer(options: UseZoomerOptions = {}) {
     backgroundColor,
     scale,
     reset,
+    hardReset,
+    fitScale,
+    easeScale,
     zoomIn,
     zoomOut,
     onMouseWheel,
