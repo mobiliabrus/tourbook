@@ -3,11 +3,18 @@ import { ref, computed, watch, nextTick } from 'vue'
 import crypto from './crypto.js'
 import { base64ToFile, getSecret } from './util.js'
 
+interface ImgItem {
+  name: string
+  dir?: string
+}
+
 interface Props {
   name: string
   dir?: string
   hide?: boolean
   alt?: string
+  siblings?: ImgItem[]
+  index?: number
 }
 
 const props = defineProps<Props>()
@@ -32,6 +39,17 @@ const scale = ref<number | undefined>(undefined)
 const loading = ref(false)
 const exifInfo = ref<any>(null)
 const visible = computed(() => !props.dir?.includes('privacy') || !!secretKey.value)
+
+// --- Modal navigation state ---
+const modalSrc = ref<string | undefined>(undefined)
+const modalSrcMin = ref<string | undefined>(undefined)
+const modalLoading = ref(false)
+const modalIndex = ref(props.index ?? 0)
+const inGroup = computed(() => props.siblings && props.siblings.length > 1)
+const hasPrev = computed(() => inGroup.value && modalIndex.value > 0)
+const hasNext = computed(() => inGroup.value && modalIndex.value < props.siblings!.length - 1)
+
+const groupVisible = (item: ImgItem) => !item.dir?.includes('privacy') || !!secretKey.value
 
 const onLoad = () => {
   load('min', 'srcMin')
@@ -76,6 +94,11 @@ const onImageLoad = async (e: Event) => {
 }
 
 const handlePopoverOpen = () => {
+  if (inGroup.value) {
+    modalIndex.value = props.index ?? 0
+    modalSrc.value = src.value
+    modalSrcMin.value = srcMin.value
+  }
   nextTick(() => {
     scaleIn()
   })
@@ -182,6 +205,79 @@ const load = async (suffix = '', t: 'src' | 'srcMin' = 'src') => {
     else srcMin.value = imgUrl
   }
 }
+
+// --- Modal navigation: load a sibling item ---
+const loadItemForModal = async (item: ImgItem) => {
+  modalLoading.value = true
+  modalSrc.value = undefined
+  modalSrcMin.value = undefined
+  exifInfo.value = null
+
+  const name = item.name.split('.')[0]
+
+  if (item.dir === 'privacy' || item.dir === 'privacy-gif') {
+    if (!secretKey.value) { modalLoading.value = false; return }
+    const ext = item.dir === 'privacy-gif' ? 'gif' : 'webp'
+    const filename = `${name}.${ext}`
+    const url = buildUrl('privacy/', filename)
+    try {
+      const res = await fetch(url, { mode: 'cors' })
+      if (res.status !== 200) throw new Error('load fail')
+      const blob = await res.blob()
+      const reader = new FileReader()
+      await new Promise<void>((resolve, reject) => {
+        reader.onload = async () => {
+          try {
+            const secret = (reader.result as string).split('datatext/plainbase64')[1]
+            const base64 = crypto(secret, secretKey.value || '', 'decrypt')
+            const decryptedBlob = base64ToFile(base64)
+            const blobUrl = URL.createObjectURL(decryptedBlob)
+            modalSrc.value = blobUrl
+            modalSrcMin.value = blobUrl
+            readExif(await decryptedBlob.arrayBuffer())
+            resolve()
+          } catch (e) { reject(e) }
+        }
+        reader.onerror = reject
+        reader.readAsDataURL(blob)
+      })
+    } catch {
+      if (isLocal) {
+        const fallback = baseUrl('src/') + 'privacy/' + item.name
+        modalSrc.value = fallback
+        modalSrcMin.value = fallback
+      }
+    }
+  } else if (item.dir === 'animation') {
+    const imgUrl = buildUrl('animation/', [name, 'gif'].filter(Boolean).join('.'))
+    modalSrc.value = imgUrl
+    modalSrcMin.value = imgUrl
+  } else if (item.dir === 'origin') {
+    const imgUrl = buildUrl('', item.name)
+    modalSrc.value = imgUrl
+    modalSrcMin.value = imgUrl
+  } else {
+    const imgUrl = buildUrl('public/', [name, 'webp'].filter(Boolean).join('.'))
+    modalSrc.value = imgUrl
+    modalSrcMin.value = imgUrl
+  }
+
+  modalLoading.value = false
+}
+
+const navigatePrev = () => {
+  if (!hasPrev.value) return
+  modalIndex.value--
+  const item = props.siblings![modalIndex.value]
+  if (groupVisible(item)) loadItemForModal(item)
+}
+
+const navigateNext = () => {
+  if (!hasNext.value) return
+  modalIndex.value++
+  const item = props.siblings![modalIndex.value]
+  if (groupVisible(item)) loadItemForModal(item)
+}
 </script>
 
 <template>
@@ -189,6 +285,16 @@ const load = async (suffix = '', t: 'src' | 'srcMin' = 'src') => {
     <a-placeholder v-if="visible && (!src && !srcMin)"></a-placeholder>
     <a-modal v-if="!loading || (src || srcMin)" :scale="scale" @popover="handlePopoverOpen">
       <template #action>
+        <div v-if="inGroup" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <button type="button" style="padding:4px 5px;" v-if="hasPrev" @click="navigatePrev">
+            <svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M608 128L288 512l320 384" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <span v-else></span>
+          <button type="button" style="padding:4px 5px;" v-if="hasNext" @click="navigateNext">
+            <svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M416 128l320 384-320 384" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <span v-else></span>
+        </div>
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div class="a-img-lefaction">
             <button type="button" style="padding:4px 5px;" v-if="!src" @click="loadHD" :loading="loading">
@@ -219,7 +325,8 @@ const load = async (suffix = '', t: 'src' | 'srcMin' = 'src') => {
         </div>
       </template>
       <template #popover>
-        <img class="a-img-popover-item" :src="visible ? (src || srcMin) : undefined" :alt="name" />
+        <img v-if="inGroup" class="a-img-popover-item" :src="modalSrc || modalSrcMin" :alt="props.siblings![modalIndex]?.name" />
+        <img v-else class="a-img-popover-item" :src="visible ? (src || srcMin) : undefined" :alt="name" />
       </template>
       <template #default>
         <img v-if="visible && hide && (src || srcMin)" src="data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" style="width:100vw;height:56.25vw;max-height:30vh" />
