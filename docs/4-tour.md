@@ -67,11 +67,6 @@ dir: privacy
 ```
 
 ```<a-img>
-name: shemoon-2.gif
-dir: privacy
-```
-
-```<a-img>
 name: fullmoon-8.jpg
 dir: privacy
 ```
