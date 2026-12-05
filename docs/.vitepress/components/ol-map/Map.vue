@@ -170,7 +170,8 @@ onBeforeUnmount(() => {
   height: 30vw;
   min-height: 160px;
   max-height: 30vh;
-  border: 1px solid #ccc;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
   overflow: hidden;
   margin: 16px -24px;
 }

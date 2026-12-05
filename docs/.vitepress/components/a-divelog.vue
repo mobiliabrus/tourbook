@@ -112,7 +112,9 @@ const siteMapUrl = computed(() => {
 <template>
   <Lazyload>
     <div class="a-divelog" @click="openModal(0)">
-      <Map v-if="allDiveSites" :divesites="allDiveSites" :padding="[20, 20, 20, 20]" height="180px" />
+      <div style="pointer-events: none">
+        <Map v-if="allDiveSites" :divesites="allDiveSites" :padding="[20, 20, 20, 20]" />
+      </div>
       <div class="divelog-overlay"></div>
     </div>
   </Lazyload>
@@ -213,8 +215,14 @@ const siteMapUrl = computed(() => {
 .a-divelog {
   position: relative;
   width: 100vw;
+  height: 30vw;
+  min-height: 160px;
+  max-height: 30vh;
   margin: 16px -24px;
   cursor: pointer;
+  overflow: hidden;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
 }
 
 @media (min-width: 640px) {
