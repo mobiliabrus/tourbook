@@ -115,7 +115,7 @@ dives:
   -
     no: 5
     date: "2015-04-05"
-    location: "Twins, Koh Tao"
+    location: "Twins"
     point: "99.81301,10.11741"
     objective: AOWPPB
     conditions: "30℃"
@@ -127,7 +127,7 @@ dives:
   -
     no: 6
     date: "2015-04-05"
-    location: "Twins, Koh Tao"
+    location: "Twins"
     point: "99.81301,10.11741"
     objective: AOW
     conditions: "30℃"
@@ -139,7 +139,7 @@ dives:
   -
     no: 7
     date: "2015-04-05"
-    location: "Twins, Koh Tao"
+    location: "Twins"
     point: "99.81301,10.11741"
     objective: AOW
     conditions: "30℃"
@@ -151,7 +151,7 @@ dives:
   -
     no: 8
     date: "2015-04-05"
-    location: "White Rock, Koh Tao"
+    location: "White Rock"
     point: "99.81525,10.10535"
     objective: AOW
     conditions: "30℃"

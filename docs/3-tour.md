@@ -468,7 +468,7 @@ dives:
   -
     no: 1
     date: "2014-11-11"
-    location: "Japanese Gardens, Koh Tao"
+    location: "Japanese Gardens"
     point: "99.81422,10.11937"
     objective: OWTD 1
     conditions: "30℃ 8 m viz"
@@ -481,7 +481,7 @@ dives:
   -
     no: 2
     date: "2014-11-11"
-    location: "Japanese Gardens, Koh Tao"
+    location: "Japanese Gardens"
     point: "99.81422,10.11937"
     objective: OWTD 2
     conditions: "30℃ 8 m viz"
@@ -494,7 +494,7 @@ dives:
   -
     no: 3
     date: "2014-11-12"
-    location: "White Rock, Koh Tao"
+    location: "White Rock"
     point: "99.81525,10.10535"
     objective: OWTD 3
     conditions: "30℃ 8-10 m viz"
@@ -507,7 +507,7 @@ dives:
   -
     no: 4
     date: "2014-11-12"
-    location: "Tao Tong, Koh Tao"
+    location: "Tao Tong"
     point: "99.8256,10.057116"
     objective: OWTD 4
     conditions: "30℃ 10 m viz"
