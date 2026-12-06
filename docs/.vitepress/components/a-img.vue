@@ -280,7 +280,7 @@ const loadItemForModal = async (item: { name: string; dir?: string }) => {
 
   if (item.dir === 'privacy' || item.dir === 'privacy-gif') {
     if (!secretKey.value) { modalLoading.value = false; return }
-    const ext = item.dir === 'privacy-gif' ? 'gif' : 'webp'
+    const ext = item.dir === 'privacy-gif' ? 'min.g1f' : 'min.webp'
     const filename = `${name}.${ext}`
     const url = buildUrl('privacy/', filename)
     try {
