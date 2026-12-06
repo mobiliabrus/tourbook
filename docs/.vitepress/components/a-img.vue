@@ -390,7 +390,12 @@ const navigateNext = () => {
         </div>
       </template>
       <template #popover>
-        <img v-if="inGroup" class="a-img-popover-item" :src="modalSrc || modalSrcMin" :alt="navList[modalNavIndex]?.name" @load="onModalImgLoad" />
+        <template v-if="inGroup">
+          <img v-if="modalSrc || modalSrcMin" class="a-img-popover-item" :src="modalSrc || modalSrcMin" :alt="navList[modalNavIndex]?.name" @load="onModalImgLoad" />
+          <div v-else-if="modalLoading" class="a-img-popover-loading" aria-hidden="true">
+            <span class="a-img-popover-spinner"></span>
+          </div>
+        </template>
         <img v-else class="a-img-popover-item" :src="visible ? (src || srcMin) : undefined" :alt="name" />
       </template>
       <template #default>
@@ -410,6 +415,30 @@ const navigateNext = () => {
   right: 0;
   left: 0;
   margin: auto;
+}
+
+.a-img-popover-loading {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a-img-popover-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: a-img-popover-spin 0.8s linear infinite;
+}
+
+@keyframes a-img-popover-spin {
+  to { transform: rotate(360deg); }
 }
 
 .a-img-left-action {
