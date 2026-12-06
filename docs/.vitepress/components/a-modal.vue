@@ -81,6 +81,7 @@ defineExpose({ easeScale, fitScale, hardReset })
   right: 12px;
   top: 12px;
   z-index: 2147483646;
+  color: #fff;
 }
 
 .a-modal-actions {

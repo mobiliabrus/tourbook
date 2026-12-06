@@ -185,6 +185,7 @@ const switchDetail = () => {
   padding: 0;
   border: 0;
   background: rgba(0, 0, 0, 0.25);
+  color: #fff;
   cursor: pointer;
 }
 

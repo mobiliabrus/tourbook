@@ -246,7 +246,7 @@ const siteMapUrl = computed(() => {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
-  background: #2c2c2c;
+  background: #f5f5f5;
   display: flex;
   flex-direction: column;
 }
@@ -258,6 +258,7 @@ const siteMapUrl = computed(() => {
   z-index: 10;
   cursor: pointer;
   padding: 6px;
+  color: #333;
 }
 
 .divelog-modal-map {
@@ -271,7 +272,7 @@ const siteMapUrl = computed(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .divelog-flip {
@@ -335,12 +336,12 @@ const siteMapUrl = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: #333;
   cursor: pointer;
 }
 
@@ -348,12 +349,12 @@ const siteMapUrl = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
   background: transparent;
-  color: #fff;
+  color: #333;
   cursor: pointer;
 }
 
@@ -363,8 +364,8 @@ const siteMapUrl = computed(() => {
 }
 
 .divelog-nav-label {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
 }
 
 /* Grid */
@@ -390,12 +391,12 @@ const siteMapUrl = computed(() => {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(0, 0, 0, 0.4);
 }
 
 .field-value {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(0, 0, 0, 0.85);
 }
 </style>
 

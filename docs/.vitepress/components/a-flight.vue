@@ -278,6 +278,7 @@ const uniqueCities = computed(() => {
   z-index: 10;
   cursor: pointer;
   padding: 6px;
+  color: #333;
 }
 
 .flight-modal-map {

@@ -199,6 +199,7 @@ onBeforeUnmount(() => {
   right: 15px;
   width: 25px;
   height: 25px;
+  color: #fff;
   z-index: 9007199254740991;
 }
 </style>
