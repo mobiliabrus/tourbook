@@ -46,6 +46,7 @@ const myId = ref(-1)
 const isSlickClone = (el: Element | null) => !!el?.closest('.slick-cloned')
 
 onMounted(() => {
+  if (props.hide) return
   pendingEl = lazyRef.value?.$el ?? null
   if (isSlickClone(pendingEl)) return
   const entry = registerImage({ name: props.name, dir: props.dir, el: pendingEl })
