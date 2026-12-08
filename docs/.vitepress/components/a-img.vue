@@ -10,6 +10,7 @@ interface Props {
   dir?: string
   hide?: boolean
   alt?: string
+  bleed?: boolean
 }
 
 const props = defineProps<Props>()
@@ -347,7 +348,8 @@ const navigateNext = () => {
 </script>
 
 <template>
-  <a-lazyload ref="lazyRef" @load="onLoad" aria-hidden="true">
+  <div :class="{ 'a-img-bleed': bleed }">
+    <a-lazyload ref="lazyRef" @load="onLoad" aria-hidden="true">
     <a-placeholder v-if="visible && (!src && !srcMin)"></a-placeholder>
     <a-modal ref="modalRef" v-if="!loading || (src || srcMin)" @popover="handlePopoverOpen" @close="handleModalClose">
       <template #action>
@@ -401,11 +403,12 @@ const navigateNext = () => {
       </template>
       <template #default>
         <img v-if="visible && hide && (src || srcMin)" src="data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" style="width:100vw;height:56.25vw;max-height:30vh" />
-        <img v-if="visible && !hide && (src || srcMin)" :src="src || srcMin" :alt="name" @load="onImageLoad" @error="onImageError" style="width:100%" />
+        <img v-if="visible && !hide && (src || srcMin)" :src="src || srcMin" :alt="name" @load="onImageLoad" @error="onImageError" class="a-img-thumb" />
         <div v-if="alt && visible && (src || srcMin)" class="a-img-caption">{{ alt }}</div>
       </template>
     </a-modal>
-  </a-lazyload>
+    </a-lazyload>
+  </div>
 </template>
 
 <style scoped>
@@ -470,6 +473,19 @@ const navigateNext = () => {
 
 .exif-item {
   opacity: 0.9;
+}
+
+.a-img-thumb {
+  width: 100%;
+}
+
+/* Full-bleed on mobile, like the map: break past the 24px content padding, revert on desktop. */
+@media (max-width: 639px) {
+  .a-img-bleed {
+    width: 100vw;
+    margin-left: -24px;
+    margin-right: -24px;
+  }
 }
 
 .a-img-caption {
